@@ -1,0 +1,5 @@
+Split,Original Images,Alligator crack,Longitudinal crack,Oblique crack,Pothole,Repair,Transverse crack
+train,1716,465,2217,1236,114,204,3702
+val,489,72,540,303,54,42,1182
+test,234,66,237,147,27,36,510
+Total,2439,603,2994,1686,195,282,5394
