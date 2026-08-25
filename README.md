@@ -4,7 +4,7 @@
 BMS-YOLO is a lightweight pavement distress detection framework built on YOLOv8, featuring:
 
 1. **FDDE** — Frequency-Direction Detail Enhancement for crack-like high-frequency cues
-2. **MorphSparseMoE** — Morphology-aware sparse experts (horizontal-line, vertical-line, isotropic, regional) with top-k routing
+2. **MorphSparseMoE** — Morphology-aware sparse experts (horizontal-line, vertical-line, isotropic, regional); all four experts are evaluated and top-$k$ is applied as post-hoc weighting (re-shaping the feature combination, not conditional computation)
 3. **ECA + SPPF-CSPC** — Efficient channel attention and lightweight multi-scale fusion
 4. **WIoU + Box Morphology Consistency Loss** — Dynamic focusing with log-space aspect ratio and scale regularization
 5. **Topology-guided Box Fusion** — Union-Find based post-processing for fragmented crack consolidation
@@ -19,6 +19,12 @@ The `manifests/` directory contains the train/val/test split manifests used in e
 - `sha256_cross_split_duplicates.txt` — Hash duplication check (none found)
 - `instance_statistics.csv` — Per-category instance counts after oversampling
 - `original_only_statistics.csv` — Original split instance counts (pre-augmentation)
+
+The split is performed at the **sequence level**: the dataset contains 237 unique
+5-digit sequence numbers (each with up to three capture variants, denoted by the
+`lr`, `r180`, and `tb` filename prefixes, tiled into four spatial quadrants), and
+all patches sharing a sequence number are kept in the same split, so no source
+frame appears in more than one split.
 
 ## Quick Start
 
@@ -49,4 +55,4 @@ python -B bms_yolo.py --mode info
 - NumPy, Pillow, yaml
 
 ## Citation
-If you use this code, please cite our paper: "BMS-YOLO: A Lightweight Box-Supervised Morphology-Aware Pavement Distress Detection Model"
+If you use this code, please cite our paper: "BMS-YOLO: A Lightweight Box-Supervised Morphology-Aware Pavement Distress Detection Model," IEEE Access, 2026.

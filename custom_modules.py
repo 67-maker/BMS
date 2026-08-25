@@ -80,15 +80,17 @@ class MorphSparseMoE(nn.Module):
     """Morphology-aware sparse expert block.
 
     Experts are specialized for line-like, region-like and context-heavy patterns.
-    A top-k router keeps the block close to sparse MoE behavior while remaining
-    simple enough for Ultralytics YAML integration.
+    All four experts are evaluated for each input; a top-k router produces
+    sample-level routing weights and applies the mask post-hoc, so the weight
+    sparsity re-shapes the feature combination rather than saving computation.
     """
     # 【中文说明】4 个专家分别针对不同的形态模式：
     #   专家 0：水平方向线型（1×5 卷积）— 适合水平裂纹
     #   专家 1：垂直方向线型（5×1 卷积）— 适合垂直裂纹
     #   专家 2：各向同性（3×3 DWConv） — 适合任意方向的短线段
     #   专家 3：区域型（AvgPool + 1×1） — 适合坑洞、修补等大面积区域
-    # 路由模块根据输入特征计算每个专家的权重，top-k 稀疏化只激活前 k 个专家。
+    # 路由模块根据输入特征计算每个专家的权重；四个专家全部参与计算，
+    # top-k 仅将非前 k 的权重置零后重归一化（不节省计算）。
 
     def __init__(self, channels: int, num_experts: int = 4, topk: int = 2):
         super().__init__()
@@ -120,7 +122,7 @@ class MorphSparseMoE(nn.Module):
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         logits = self.router(x)             # (B, num_experts) 路由 logits
         weights = F.softmax(logits, dim=1)  # softmax 归一化为概率分布
-        # top-k 稀疏化：只保留权重最大的 topk 个专家，其余置零
+        # top-k 后置加权：仅将非 top-k 权重置零（所有专家仍被计算）
         if self.topk < weights.shape[1]:
             keep = torch.topk(weights, self.topk, dim=1).indices
             mask = torch.zeros_like(weights).scatter_(1, keep, 1.0)

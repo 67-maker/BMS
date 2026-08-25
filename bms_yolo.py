@@ -11,16 +11,16 @@ No segmentation masks are required.
 
 【模块级中文说明：五大核心设计】
 1. FDDE（频率-方向细节增强）：将特征图分解为高频/低频分支，高频分支用方向性卷积强化裂纹边缘，低频分支保留坑洞等区域上下文，再通过门控机制融合。
-2. MoE（形态感知稀疏专家）：在 C2f 模块内部嵌入多个形态专家（水平线、垂直线、各向同性、区域），路由模块根据输入特征动态选择 top-k 专家，降低计算量。
+2. MoE（形态感知稀疏专家）：在 C2f 模块内部嵌入多个形态专家（水平线、垂直线、各向同性、区域），路由模块为每个输入计算全部四个专家，并以 top-k 权重做后置加权（掩码重归一化），用于改变有效特征组合而非降低计算量。
 3. ECA（高效通道注意力）：无需维度降升的 1D 卷积通道注意力，自适应核大小，计算开销极小。
 4. WIoU + 形态一致性损失：基于中心距离的动态聚焦权重替换标准 CIoU，另加长宽比和对数面积一致性损失，专门适配细长裂纹和区域型病害。
 5. 后处理：置信度校准（结合局部梯度密度和框形状）+ 拓扑引导的并查集框融合，减少裂纹碎片的重复检测。
 
 Examples:
-    python -B bms_yolo_crack.py --mode info
-    python -B bms_yolo_crack.py --mode analyze
-    python -B bms_yolo_crack.py --mode train --epochs 100 --imgsz 640 --batch 8
-    python -B bms_yolo_crack.py --mode predict --weights runs/detect/bms_yolo_crack/weights/best.pt --source ../dataset/crack2/images/test
+    python -B bms_yolo.py --mode info
+    python -B bms_yolo.py --mode analyze
+    python -B bms_yolo.py --mode train --epochs 100 --imgsz 640 --batch 8
+    python -B bms_yolo.py --mode predict --weights runs/detect/bms_yolo_crack/weights/best.pt --source ../dataset/crack2/images/test
 """
 
 from __future__ import annotations
