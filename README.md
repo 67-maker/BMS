@@ -1,4 +1,4 @@
-# BMS-YOLO: Box-supervised Morphology-aware Sparse YOLO
+# BMS-YOLO: Box-Annotated Morphology-aware Sparse YOLO
 
 ## Overview
 BMS-YOLO is a lightweight pavement distress detection framework built on YOLOv8, featuring:
@@ -55,4 +55,14 @@ python -B bms_yolo.py --mode info
 - NumPy, Pillow, yaml
 
 ## Citation
-If you use this code, please cite our paper: "BMS-YOLO: A Lightweight Box-Supervised Morphology-Aware Pavement Distress Detection Model," IEEE Access, 2026.
+If you use this code, please cite our paper: "BMS-YOLO: A Lightweight Box-Annotated Morphology-Aware Pavement Distress Detection Model," IEEE Access, 2026.
+
+## Data & Code Availability
+
+- Code: this repository (`https://github.com/67-maker/BMS`)
+- Dataset: UAV-PDD2023 (public); the sequence-level 7:2:1 train/val/test split manifests are provided in `manifests/`
+- A Zenodo-archived snapshot of this repository (DOI) will be linked here once registered.
+
+## License
+
+This project is released under the [MIT License](LICENSE).

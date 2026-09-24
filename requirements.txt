@@ -1,0 +1,11 @@
+# BMS-YOLO requirements
+# Tested environment: Python 3.11, PyTorch 2.10.0+cu128 (NVIDIA RTX 5090), Ultralytics 8.4.41
+# For CUDA-specific wheels, install torch following https://pytorch.org/get-started/locally/
+
+ultralytics>=8.4.41
+torch>=2.10.0
+torchvision
+numpy
+pillow
+pyyaml
+albumentations

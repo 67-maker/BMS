@@ -65,7 +65,7 @@ def write_model_yaml(path: Path, nc: int) -> Path:
     # 【中文说明】YAML 中仍然写 "C2f" 和 "SPPF"，因为运行时 patch_ultralytics() 已经
     # 把这两个名字映射到了 BMSC2f 和 LightSPPFCSPC。这样 YAML 文件保持兼容 Ultralytics 格式。
 
-    text = f"""# BMS-YOLO: Box-supervised Morphology-aware Sparse YOLO
+    text = f"""# BMS-YOLO: Box-Annotated Morphology-aware Sparse YOLO
 nc: {nc}
 scales:
   n: [0.33, 0.25, 1024]
